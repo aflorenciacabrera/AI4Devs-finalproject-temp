@@ -51,7 +51,7 @@ alwaysApply: true
 ## 4. Documentación de referencia
 
 - [README.md](./README.md): §1 producto, §2 arquitectura y §2.5 seguridad, §3 modelo de datos, §4 API, §5 historias de usuario, §6 tickets.
-- [docs/](./docs/): `admin.md`, `agent-contract.md`, `ci.md`, `database.md`, `demo.md`, `design-system.md`, `documents-api.md`, `firmar.md`, `real-mode.md`, `signature-batches.md`, `observability.md`, `slo/api.md`, `timestamping.md`, `webhooks.md`; `prototipo-referencia-firmadoc.md` y `design/mockup/` como referencia visual.
+- [docs/](./docs/): `admin.md`, `agent-contract.md`, `ci.md`, `database.md`, `demo.md`, `deploy.md`, `design-system.md`, `documents-api.md`, `firmar.md`, `real-mode.md`, `signature-batches.md`, `observability.md`, `slo/api.md`, `timestamping.md`, `webhooks.md`; `prototipo-referencia-firmadoc.md` y `design/mockup/` como referencia visual.
 - [docs/documentation-standards.md](./docs/documentation-standards.md): qué documento se actualiza con cada tipo de cambio.
 - READMEs de cada subproyecto: `backend/README.md`, `agent/README.md`, `widget/README.md`, `frontend/README.md`.
 - `prompts.md`: registro del uso de IA (formato oficial de la entrega); se actualiza cuando una fase nueva usa prompts relevantes.

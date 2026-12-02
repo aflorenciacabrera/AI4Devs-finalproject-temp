@@ -105,9 +105,8 @@ Reglas del archivo:
   un aviso si un nivel no ejecutó ninguna prueba o si hubo omitidas.
 - `make ci-lint` valida los workflows en una PC con la misma herramienta que el trabajo `lint-workflows`.
 
-No hay trabajos de despliegue ni de infraestructura: todavía no existe un destino (FIRDOC-42). Cuando
-exista, esa mitad solo correrá para cambios del propio repositorio, porque un cambio que viene de un fork
-no recibe secretos.
+No hay trabajos de despliegue en el pipeline: la demo pública (FIRDOC-42, `deploy.md`) la despliega Render
+por su cuenta con cada push a la rama, leyendo `render.yaml`, sin secretos de GitHub de por medio.
 
 ## Secretos
 

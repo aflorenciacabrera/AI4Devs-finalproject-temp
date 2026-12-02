@@ -159,6 +159,12 @@ medio minuto según la red); las siguientes la reutilizan desde memoria hasta su
 servidor aparece «CRL incorporada a la caché» una sola vez). Si aun así la descarga molesta, arrancá la demo con
 `FIRMADOC_REVOCATION_FETCH=false` en el entorno.
 
+## Publicada en internet
+
+`--public-base-url https://<host>` arranca la demo detrás de otra dirección (los enlaces de firma, el origen que
+puede embeber el widget y el servicio simulado salen de ahí) y `FIRMADOC_DEMO_ADMIN_TOKEN` fija el token de acceso
+desde el entorno, sin escribirlo en `demo.json`. Es lo que usa el despliegue de la demo pública: ver `deploy.md`.
+
 ## Fuera de la demo
 
 El modo real (`FIRMADOC_REAL_MODE=true`: PostgreSQL, revocación en `hard-fail`, sin datos de prueba) no forma parte

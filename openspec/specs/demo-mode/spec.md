@@ -6,7 +6,11 @@ TBD - created by archiving change modo-demo. Update Purpose after archive.
 ## Requirements
 
 ### Requirement: Entorno de demostración con un comando
-`python -m firmadoc.demo` SHALL preparar un entorno de demostración aislado en `data/demo/` (base SQLite y certificado de demostración propios), aplicar las migraciones hasta la última, cargar el seed de demostración con sus PDF y arrancar el servidor en `--host` y `--port` (por defecto `127.0.0.1:8000`). Los PDF (versiones, estado intermedio de la firma y PDF del seed) SHALL guardarse dentro de la base de demostración (almacén `database`, tabla `stored_blob`), y el comando SHALL NOT crear archivos PDF en `data/demo/storage/`. SHALL configurar `FIRMADOC_PUBLIC_BASE_URL` con `http://localhost:{puerto}` y habilitar la administración, sin tocar la base ni las carpetas habituales del proyecto.
+`python -m firmadoc.demo` SHALL preparar un entorno de demostración aislado en `data/demo/` (base SQLite y certificado de demostración propios), aplicar las migraciones hasta la última, cargar el seed de demostración con sus PDF y arrancar el servidor en `--host` y `--port` (por defecto `127.0.0.1:8000`). Los PDF (versiones, estado intermedio de la firma y PDF del seed) SHALL guardarse dentro de la base de demostración (almacén `database`, tabla `stored_blob`), y el comando SHALL NOT crear archivos PDF en `data/demo/storage/`. SHALL configurar `FIRMADOC_PUBLIC_BASE_URL` con `http://localhost:{puerto}`, o con el origen indicado en `--public-base-url` (http o https, sin ruta) cuando la demo se publica detrás de otra dirección, y habilitar la administración, sin tocar la base ni las carpetas habituales del proyecto.
+
+#### Scenario: Demo publicada detrás de otra dirección
+- **WHEN** se ejecuta con `--public-base-url https://demo.example.org`
+- **THEN** los enlaces de firma, el origen que puede embeber el widget y el servicio de firma remota simulado usan esa dirección, y una dirección que no es un origen http(s) termina con error sin crear nada
 
 #### Scenario: Primer arranque
 - **WHEN** se ejecuta el comando sin `data/demo/`
@@ -30,6 +34,10 @@ El comando SHALL generar una única vez un token de administración y un secreto
 #### Scenario: Secretos conservados
 - **WHEN** se prepara el entorno dos veces
 - **THEN** el token de administración y el secreto son los mismos
+
+#### Scenario: Token de administración fijado desde el entorno
+- **WHEN** `FIRMADOC_DEMO_ADMIN_TOKEN` tiene 32 caracteres o más
+- **THEN** ese es el token de administración, no se escribe en `demo.json`, y con un valor más corto el comando termina con error sin crear nada
 
 ### Requirement: Solo demostración
 El comando SHALL negarse a arrancar con código de salida distinto de cero y un mensaje claro si `FIRMADOC_REAL_MODE` está activo, y SHALL NOT habilitar ni relajar el modo real.

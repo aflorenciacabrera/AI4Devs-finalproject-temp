@@ -1,0 +1,25 @@
+# Despliegue de la DEMO pública de Firmadoc en Render (docs/deploy.md). No es una instalación para operar:
+# corre el modo demostración (docs/demo.md), con datos de prueba que se pierden en cada reinicio.
+#
+# No hay ningún secreto en este archivo: el token de acceso al panel lo genera Render la primera vez
+# (generateValue) y se lee en su panel, en «Environment».
+services:
+  - type: web
+    name: firmadoc-demo
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: final-project-AFC
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Render fija PORT y RENDER_EXTERNAL_URL (https://<nombre>.onrender.com) al arrancar. La demo necesita
+    # la dirección pública para armar los enlaces de firma y decidir desde qué origen se embebe el widget.
+    dockerCommand: /bin/sh -c "exec python -m firmadoc.demo --host 0.0.0.0 --port $PORT --public-base-url $RENDER_EXTERNAL_URL"
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: FIRMADOC_DEMO_ADMIN_TOKEN
+        generateValue: true
+      # Demo abierta a internet: PDF de hasta 5 MB (por defecto son 20).
+      - key: FIRMADOC_MAX_DOCUMENT_BYTES
+        value: "5242880"

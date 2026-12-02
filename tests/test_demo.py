@@ -573,3 +573,47 @@ def test_el_lote_del_panel_de_la_demo_sigue_sin_firma_remota(demo_dir):
         app.dependency_overrides.clear()
     with sqlite3.connect(demo_dir / "firmadoc-demo.db") as conn:
         assert conn.execute("SELECT allowed_providers FROM signature_batch").fetchone()[0] == "token,local"
+
+
+def test_public_base_url_reemplaza_a_localhost_en_todo_el_entorno(demo_dir):
+    env = demo.prepare(demo_dir, 10000, public_base_url="https://firmadoc-demo.example.org/")
+    assert env.public_base_url == "https://firmadoc-demo.example.org"
+    assert os.environ["FIRMADOC_PUBLIC_BASE_URL"] == "https://firmadoc-demo.example.org"
+    assert os.environ["FIRMADOC_FIRMAR_BASE_URL"] == "https://firmadoc-demo.example.org/mock/firmar"
+    text = demo.guide(env)
+    assert "https://firmadoc-demo.example.org/panel" in text and "localhost" not in text
+
+
+@pytest.mark.parametrize(
+    "url", ["firmadoc-demo.example.org", "ftp://example.org", "https://", "https://example.org/panel", "https://example.org/?a=1"]
+)
+def test_public_base_url_invalida_termina_sin_crear_nada(demo_dir, monkeypatch, capsys, url):
+    monkeypatch.setattr(demo, "default_directory", lambda: demo_dir)
+    assert demo.main(["--prepare-only", "--public-base-url", url]) == 1
+    assert "--public-base-url" in capsys.readouterr().err
+    assert not demo_dir.exists()
+
+
+def test_el_token_de_acceso_se_puede_fijar_por_entorno_y_no_se_guarda(demo_dir, monkeypatch):
+    fixed = "t" * 40
+    monkeypatch.setenv(demo.ADMIN_TOKEN_ENV, fixed)
+    env = demo.prepare(demo_dir)
+    assert env.admin_token == fixed
+    assert os.environ["FIRMADOC_ADMIN_TOKEN"] == fixed
+    assert fixed not in (demo_dir / "demo.json").read_text(encoding="utf8")
+    app.dependency_overrides[settings_dep] = lambda: Settings()
+    try:
+        client = TestClient(app)
+        url = "/api/v1/admin/signature-requests"
+        assert client.get(url, headers={"Authorization": f"Bearer {fixed}"}).status_code == 200
+        assert client.get(url, headers={"Authorization": f"Bearer {'x' * 40}"}).status_code == 401
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_un_token_de_acceso_fijado_demasiado_corto_termina_sin_crear_nada(demo_dir, monkeypatch, capsys):
+    monkeypatch.setattr(demo, "default_directory", lambda: demo_dir)
+    monkeypatch.setenv(demo.ADMIN_TOKEN_ENV, "corto")
+    assert demo.main(["--prepare-only"]) == 1
+    assert demo.ADMIN_TOKEN_ENV in capsys.readouterr().err
+    assert not demo_dir.exists()
