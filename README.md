@@ -25,10 +25,14 @@ Firmadoc
 Firmadoc es un **servicio de firma digital institucional**: un único componente, mantenido por el área de sistemas de un organismo público, que cualquier aplicación del organismo consume para firmar documentos PDF sin salir de su propia interfaz (mediante un widget embebible y una API). Elimina el flujo manual actual de "descargar el documento → firmarlo afuera con el token → volver a subirlo al sistema". Su modo principal es la **firma con el token criptográfico que los funcionarios ya tienen**, con certificado de una Autoridad Certificante licenciada (firma digital con presunción legal, Ley 25.506), mediante un agente local y **firma diferida**: el servidor prepara el PDF y calcula el hash, el token firma solo ese hash y el servidor incrusta la firma, de modo que el documento nunca viaja a la PC del usuario y la clave privada nunca toca el servidor. Además ofrece firma remota (ej. FirmAR/SIU) y un motor propio de firma electrónica para demostraciones, detrás de la misma interfaz.
 
 ### **0.4. URL del proyecto:**
-_Todavía sin URL pública; el despliegue está previsto para la entrega final (FIRDOC-42)._ Para la Entrega 2 el sistema se verifica **ejecutándolo en local** con un solo comando (`python -m firmadoc.demo`, ver [1.4](#14-instrucciones-de-instalación)), con las credenciales de prueba y la lista de flujos de [1.5](#15-credenciales-de-prueba-y-flujos-a-probar). No hace falta un token USB para probarlo.
+_Sin URL pública: el despliegue público no se hizo (FIRDOC-42 sigue abierto)._ La evidencia de funcionamiento de la entrega final es:
+
+- **Capturas del sistema en ejecución** (no del mockup): el recorrido de firma, el lote, la custodia y los integradores, en [1.3](#13-diseño-y-experiencia-de-usuario) (`docs/img/01` a `08`).
+- **Ejecución en local con un solo comando** (`python -m firmadoc.demo`, ver [1.4](#14-instrucciones-de-instalación)) o en contenedores (`make image-run`), con las credenciales de prueba y la lista de flujos de [1.5](#15-credenciales-de-prueba-y-flujos-a-probar). No hace falta un token USB para probarlo.
+- **Pruebas automáticas** de cada flujo, incluidas las de punta a punta en Chrome real ([2.6](#26-tests)).
 
 ### 0.5. URL o archivo comprimido del repositorio
-https://github.com/aflorenciacabrera/AI4Devs-finalproject-temp (fork de `LIDR-academy-temp/AI4Devs-finalproject`). Ramas: `feature/entrega-1-AFC` (documentación) y `feature/entrega-2-AFC` (código funcional). El historial incluye los commits del repositorio de desarrollo, cada uno con su ticket `FIRDOC-N`.
+https://github.com/aflorenciacabrera/AI4Devs-finalproject-temp (fork de `LIDR-academy-temp/AI4Devs-finalproject`). Ramas: `feature/entrega-1-AFC` (documentación), `feature/entrega-2-AFC` (código funcional) y `final-project-AFC` (entrega final: une las dos anteriores). El historial incluye los commits del repositorio de desarrollo, cada uno con su ticket `FIRDOC-N`.
 
 ---
 
@@ -810,7 +814,7 @@ _Estado al 08/10/2026: los tres tickets están **implementados** (Jira: FIRDOC-2
 
 ## 7. Pull Requests
 
-Todo el trabajo se hizo con OpenSpec (propuesta, especificación, diseño y tareas por cambio, archivados en `openspec/changes/archive/`) y se registró en Jira (proyecto FIRDOC). La entrega no usa pull request: se envía el enlace a la rama (`feature/entrega-2-AFC`), que conserva el historial completo. Estos son los cambios con su commit:
+Todo el trabajo se hizo con OpenSpec (propuesta, especificación, diseño y tareas por cambio, archivados en `openspec/changes/archive/`) y se registró en Jira (proyecto FIRDOC). La entrega no usa pull request: se envía el enlace a la rama (`final-project-AFC` para la entrega final), que conserva el historial completo. Estos son los cambios con su commit:
 
 | Cambio | Jira | Commit |
 |---|---|---|
