@@ -7,7 +7,8 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    # main y las ramas de entrega del máster: en el repositorio de entrega el trabajo no vive en main.
+    branches: [main, "feature/entrega-*", "final-project-*"]
   pull_request:
   workflow_dispatch:
   # Una vez por semana aunque nadie haga push: una vulnerabilidad nueva no espera a un cambio de código.

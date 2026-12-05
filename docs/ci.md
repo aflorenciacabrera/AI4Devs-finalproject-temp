@@ -65,7 +65,7 @@ escribir, la migración falla y el contenedor termina sin servir nada), `FIRMADO
 
 ## El pipeline: un trabajo por pregunta
 
-`.github/workflows/ci.yml`. Corre en cada pull request, en cada push a `main`, a mano y una vez por semana
+`.github/workflows/ci.yml`. Corre en cada pull request, en cada push a `main` y a las ramas de entrega (`feature/entrega-*`, `final-project-*`), a mano y una vez por semana
 (una vulnerabilidad nueva no espera a un cambio de código).
 
 | Trabajo | Pregunta que responde | Qué **no** afirma |

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { describe, expect, it, vi } from "vitest";
@@ -102,7 +102,10 @@ describe("elección del método", () => {
     const fakes = makeFakes(two());
     fakes.server.selectProvider.mockResolvedValue({ ...two(), provider: "local" });
     mount(fakes);
-    await heading(TITLE);
+    // La pantalla lleva el foco al título en un efecto que corre después de pintar: se espera a que termine,
+    // como le pasa a una persona, para que no le saque el foco al radio entre el focus() y la tecla.
+    const title = await heading(TITLE);
+    await waitFor(() => expect(title).toHaveFocus());
     screen.getByRole("radio", { name: /Firma con token/ }).focus();
     await userEvent.keyboard("{ArrowDown}");
     expect(screen.getByRole("radio", { name: /Firma propia/ })).toBeChecked();
